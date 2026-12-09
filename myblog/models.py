@@ -69,4 +69,19 @@ class FavouritePost(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE)
     created = models.DateField(auto_now_add=True)
 
+class Comments(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='comments')
+    name = models.CharField(max_length=80)
+    email = models.EmailField()
+    body = models.TexField()
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateFieldTimeField(auto_now=True)
+    active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ('created',)
+        indexes = [
+            models.Index(fields=['created']), 
+        ]
+
 
