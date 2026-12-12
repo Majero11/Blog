@@ -16,7 +16,7 @@ class CommentBoundField(forms.BoundField):
             result += f" {self.comment_class}"
         return result.strip()
 
-class CommentForm(forms.ModelsForm):
+class CommentForm(forms.ModelForm):
     bound_field_class = CommentBoundField 
 
     class Meta:
