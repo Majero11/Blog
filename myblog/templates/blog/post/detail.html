@@ -10,21 +10,20 @@
   {{ post.body|linebreaks }}
   <p>
     <a href="{% url 'myblog:post_share' post.id %}">Share this post</a>
-    share this post 
   </p>
 
   <h2>Similar posts</h2>  
   {% for post in similar_posts %}
     <p>
-      <a href="{{ post.get_absolute_url }}>{{ post.title }}"<a/>
+      <a href="{{ post.get_absolute_url }}"> {{ post.title }}" </a>
     </p>
   {% empty %}
     There are no similar posts yet.
-  {% endfor % }
+  {% endfor %}
 
   {% with comments.count as total_comments %}
     <h2>
-      {{total_comments}} comment {{ total_comments|pluralize}}
+      {{total_comments}} comment{{ total_comments|pluralize}}
     </h2>
   {% endwith %}
 
@@ -41,4 +40,5 @@
   {% endfor %}
 
   {% include "blog/post/includes/comment_form.html" %}
+
 {% endblock %}
