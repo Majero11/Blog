@@ -7,11 +7,11 @@ from .models import Post
 class LatestPostFeed(Feed):
     
     title = 'My blog'
-    link = reverse_lazy('blog: post_list')
+    link = reverse_lazy('myblog:post_list')
     description = 'New posts of my blog'
 
     def items(self):
-        return Post.publushed.all()
+        return Post.published.all()
 
     def item_title(self, item):
         return item.title 
